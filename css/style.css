@@ -1,0 +1,536 @@
+/* =====================================================
+   style.css — To-Do Life Dashboard
+   Single stylesheet. No frameworks.
+   ===================================================== */
+
+/* ─── RESET & BOX MODEL ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── THEME TOKENS ───────────────────────────────────── */
+/* Light theme (default) */
+body[data-theme="light"] {
+  --bg:          #f0f4f8;
+  --surface:     #ffffff;
+  --surface-alt: #e8edf2;
+  --border:      #d0d8e0;
+  --text:        #1a202c;
+  --text-muted:  #5a6a7a;
+  --accent:      #4a7fcb;
+  --accent-hover:#3a6ab8;
+  --accent-text: #ffffff;
+  --danger:      #e05252;
+  --danger-hover:#c73e3e;
+  --success:     #38a169;
+  --done-text:   #8a9bac;
+  --shadow:      rgba(0,0,0,0.08);
+  --timer-color: #1a202c;
+}
+
+/* Dark theme */
+body[data-theme="dark"] {
+  --bg:          #0f1117;
+  --surface:     #1a1d27;
+  --surface-alt: #232736;
+  --border:      #2e3347;
+  --text:        #e8ecf0;
+  --text-muted:  #8892a4;
+  --accent:      #5b8dd9;
+  --accent-hover:#6fa0e8;
+  --accent-text: #ffffff;
+  --danger:      #e06060;
+  --danger-hover:#f07070;
+  --success:     #48bb78;
+  --done-text:   #4a5568;
+  --shadow:      rgba(0,0,0,0.4);
+  --timer-color: #e8ecf0;
+}
+
+/* ─── BASE STYLES ─────────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── HEADER ─────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 4px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.app-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+/* ─── GRID LAYOUT ────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.col-left,
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Mobile: single column */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+}
+
+/* ─── CARDS ──────────────────────────────────────────── */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  color: var(--text);
+}
+
+/* ─── GREETING ───────────────────────────────────────── */
+.greeting-card {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+}
+
+.greeting-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.time-text {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ─── TIMER ──────────────────────────────────────────── */
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.06em;
+  color: var(--timer-color);
+  font-variant-numeric: tabular-nums;
+  margin: 0.5rem 0 1rem;
+  line-height: 1;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.timer-duration {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.timer-notify {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--success);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ─── QUICK LINKS ─────────────────────────────────────── */
+.links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  min-height: 2.5rem;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.link-btn {
+  padding: 0.35rem 0.75rem;
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  line-height: 1.4;
+}
+
+.link-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.link-delete {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.2rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.link-delete:hover {
+  color: var(--danger);
+}
+
+.links-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (min-width: 400px) {
+  .links-form {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .links-form .input {
+    flex: 1 1 120px;
+  }
+}
+
+/* ─── TO-DO LIST ─────────────────────────────────────── */
+.todo-toolbar {
+  margin-bottom: 0.75rem;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.task-item:hover {
+  background-color: var(--border);
+}
+
+.task-checkbox {
+  width: 1.1rem;
+  height: 1.1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+.task-title {
+  flex: 1;
+  font-size: 0.925rem;
+  word-break: break-word;
+  color: var(--text);
+  transition: color 0.2s, text-decoration 0.2s;
+}
+
+.task-item.done .task-title {
+  text-decoration: line-through;
+  color: var(--done-text);
+}
+
+.task-edit-input {
+  flex: 1;
+  font-size: 0.925rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.btn-icon-sm {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0.15rem 0.3rem;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: color 0.2s, background-color 0.2s;
+  line-height: 1;
+}
+
+.btn-icon-sm:hover {
+  color: var(--text);
+  background-color: var(--border);
+}
+
+.btn-icon-sm.delete:hover {
+  color: var(--danger);
+}
+
+.todo-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-form .input {
+  flex: 1;
+}
+
+/* ─── SHARED FORM ELEMENTS ───────────────────────────── */
+.input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background-color: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, background-color 0.3s, color 0.3s;
+  width: 100%;
+}
+
+.input:focus {
+  border-color: var(--accent);
+}
+
+.input-small {
+  width: 4.5rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background-color: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  text-align: center;
+}
+
+.input-small:focus {
+  border-color: var(--accent);
+}
+
+.select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.3s;
+}
+
+.select:focus {
+  border-color: var(--accent);
+}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--border);
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  color: var(--text);
+}
+
+.btn-icon:hover {
+  background-color: var(--surface-alt);
+}
+
+/* ─── ERROR MESSAGES ─────────────────────────────────── */
+.error-msg {
+  font-size: 0.8rem;
+  color: var(--danger);
+  margin-top: 0.3rem;
+}
+
+/* ─── TOAST ──────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--text);
+  color: var(--bg);
+  padding: 0.65rem 1.4rem;
+  border-radius: 24px;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 16px var(--shadow);
+  z-index: 999;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.toast.hidden {
+  display: none;
+}
+
+.toast.fade-out {
+  opacity: 0;
+}
+
+/* ─── HELPERS ─────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── SHAKE ANIMATION (validation error) ─────────────── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+/* ─── SCROLLBAR (subtle) ─────────────────────────────── */
+.task-list::-webkit-scrollbar {
+  width: 4px;
+}
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.task-list::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
